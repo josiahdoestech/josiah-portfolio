@@ -2,30 +2,58 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Download, Linkedin, ShieldCheck, Layers, Lock } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
+const FOCUS_LABELS = [
+  'Application Management.',
+  'Support & Deployment.',
+  'Security.',
+];
+
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotionPref = () => setPrefersReducedMotion(mediaQuery.matches);
+    updateMotionPref();
+
+    mediaQuery.addEventListener('change', updateMotionPref);
+    return () => mediaQuery.removeEventListener('change', updateMotionPref);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !PROFILE.rotatingRoles?.length) return;
 
     const timer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % PROFILE.rotatingRoles.length);
     }, 3200);
     return () => clearInterval(timer);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const handleMouseMove = (e) => {
+    if (prefersReducedMotion) return;
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
     const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: (-y * 7).toFixed(2), ry: (x * 7).toFixed(2) });
+    setTilt({ rx: Number((-y * 7).toFixed(2)), ry: Number((x * 7).toFixed(2)) });
   };
 
   const handleMouseLeave = () => {
     setTilt({ rx: 0, ry: 0 });
   };
+
+  const activeFocusLabel = FOCUS_LABELS[roleIndex] ?? 'Application Management.';
+  const portraitStyle = prefersReducedMotion
+    ? undefined
+    : {
+        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+      };
 
   return (
     <section id="home" className="editorial-hero">
@@ -36,8 +64,9 @@ export default function Hero() {
 
           <div
             className="editorial-frame"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+            onPointerMove={handleMouseMove}
+            onPointerLeave={handleMouseLeave}
+            onPointerCancel={handleMouseLeave}
           >
             <div className="editorial-glow-left" aria-hidden="true" />
             <div className="editorial-glow-right" aria-hidden="true" />
@@ -49,19 +78,19 @@ export default function Hero() {
 
                   <h1 className="editorial-display-title">
                     <span>{PROFILE.displayHeadlineTop}</span>
-                    <span>
-                      {PROFILE.displayHeadlineBottom}{' '}
-                      <button
-                        type="button"
-                        className="editorial-inline-focus"
-                        onClick={() => setRoleIndex((prev) => (prev + 1) % PROFILE.rotatingRoles.length)}
-                        title="Click to cycle focus area"
-                      >
-                        <span key={roleIndex} className="role-fade-text">
-                          {roleIndex === 0 ? 'Systems.' : roleIndex === 1 ? 'Kafka & APIs.' : 'Security.'}
-                        </span>
-                      </button>
-                    </span>
+                    <span>{PROFILE.displayHeadlineBottom}</span>
+                    <button
+                      type="button"
+                      className="editorial-inline-focus"
+                      onClick={() =>
+                        setRoleIndex((prev) => (prev + 1) % PROFILE.rotatingRoles.length)
+                      }
+                      title="Click to cycle focus area"
+                    >
+                      <span key={roleIndex} className="role-fade-text">
+                        {activeFocusLabel}
+                      </span>
+                    </button>
                   </h1>
 
                   <p className="editorial-statement">
@@ -105,23 +134,20 @@ export default function Hero() {
                     <div className="stat-icon-ring">
                       <ShieldCheck size={18} />
                     </div>
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <div className="stat-micro-label">{PROFILE.heroRightCard.eyebrow}</div>
                       <div className="stat-main-value">{PROFILE.heroRightCard.title}</div>
                       <div className="stat-sub-value">{PROFILE.heroRightCard.metric}</div>
                     </div>
                   </div>
 
-                  <div
-                    className="editorial-portrait-box"
-                    style={{
-                      transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                    }}
-                  >
+                  <div className="editorial-portrait-box" style={portraitStyle}>
                     <img src={PROFILE.photoUrl} alt={PROFILE.photoAlt} />
                     <div className="portrait-overlay-tag">
                       <span>{PROFILE.fullName}</span>
-                      <span>{PROFILE.rotatingRoles[roleIndex]}</span>
+                      <span style={{ overflowWrap: 'anywhere' }}>
+                        {PROFILE.rotatingRoles[roleIndex]}
+                      </span>
                     </div>
                   </div>
 
@@ -151,7 +177,9 @@ export default function Hero() {
                 {PROFILE.pillarStrip.map((pillar) => (
                   <a key={pillar.num} href={pillar.target} className="editorial-pillar-item">
                     <span className="pillar-num">{pillar.num}</span>
-                    <span className="pillar-label">{pillar.label}</span>
+                    <span className="pillar-label" style={{ overflowWrap: 'anywhere' }}>
+                      {pillar.label}
+                    </span>
                   </a>
                 ))}
               </div>

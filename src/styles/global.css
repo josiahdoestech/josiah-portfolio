@@ -113,6 +113,10 @@ button {
   z-index: 200;
 }
 
+.skip-link:focus {
+  top: 16px;
+}
+
 .jdt-splash {
   position: fixed;
   inset: 0;
@@ -240,10 +244,6 @@ button {
     transform: scale(1.06);
     opacity: 1;
   }
-}
-
-.skip-link:focus {
-  top: 16px;
 }
 
 .container {
@@ -431,6 +431,13 @@ button {
   display: flex;
 }
 
+.nav-mobile a,
+.nav-mobile button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
 @media (max-width: 920px) {
   .nav-desktop {
     display: none;
@@ -578,24 +585,29 @@ button {
 .editorial-display-title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.75rem, 5.4vw, 4.4rem);
+  align-items: flex-start;
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: #ffffff;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .editorial-inline-focus {
-  display: inline-flex;
-  align-items: center;
+  display: block;
+  width: fit-content;
   max-width: 100%;
+  min-height: 1.15em;
+  margin-top: 8px;
   color: var(--ember-text);
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   border-bottom: 2px solid rgba(249, 115, 22, 0.5);
-  padding-bottom: 2px;
+  padding-bottom: 4px;
+  overflow-wrap: break-word;
   transition: border-color var(--transition), transform var(--transition);
 }
 
@@ -606,7 +618,16 @@ button {
 
 .role-fade-text {
   display: inline-block;
-  animation: roleFadeIn 320ms ease;
+  animation: roleFadeIn 280ms ease;
+}
+
+@keyframes roleFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes roleFadeIn {
@@ -621,10 +642,12 @@ button {
 }
 
 .editorial-statement {
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-size: clamp(1.12rem, 1.85vw, 1.38rem);
   font-weight: 700;
+  line-height: 1.35;
   color: #ffffff;
   letter-spacing: -0.02em;
+  margin-top: 4px;
   margin-bottom: 10px;
 }
 
@@ -805,6 +828,7 @@ button {
   font-weight: 500;
   color: var(--text-muted);
   border-right: 1px solid var(--border-subtle);
+  -webkit-tap-highlight-color: rgba(249, 115, 22, 0.18);
   transition: color var(--transition), background-color var(--transition);
 }
 
@@ -812,9 +836,10 @@ button {
   border-right: none;
 }
 
-.editorial-pillar-item:hover {
+.editorial-pillar-item:hover,
+.editorial-pillar-item:active {
   color: #ffffff;
-  background-color: rgba(249, 115, 22, 0.06);
+  background-color: rgba(249, 115, 22, 0.14);
 }
 
 .pillar-num {
@@ -858,8 +883,14 @@ button {
     border-radius: 22px;
   }
   .editorial-display-title {
-    font-size: clamp(2.15rem, 9.5vw, 2.75rem);
-    margin-bottom: 16px;
+    font-size: clamp(2.05rem, 8.8vw, 2.55rem);
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+  .editorial-inline-focus {
+    font-size: clamp(1.45rem, 6.4vw, 1.95rem);
+    line-height: 1.15;
+    margin-top: 4px;
   }
   .editorial-cta-row .btn {
     width: 100%;
@@ -878,6 +909,11 @@ button {
   .editorial-pillar-item:last-child {
     border-bottom: none;
   }
+}
+
+section[id],
+.section {
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 
 .section {
@@ -920,6 +956,24 @@ button {
   font-size: 1rem;
   color: var(--text-muted);
   line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .brand-mark {
+    font-size: 0.92rem;
+    gap: 8px;
+  }
+  .section-header {
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: clamp(1.42rem, 6.2vw, 1.85rem);
+    overflow-wrap: anywhere;
+  }
+  .section-subtitle {
+    font-size: 0.94rem;
+  }
 }
 
 .filter-bar {
@@ -1635,7 +1689,7 @@ button {
 
 .roadmap-item p {
   font-size: 0.84rem;
-  color: var(--text-muted);
+    color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -1677,7 +1731,7 @@ button {
   border-radius: var(--radius-md);
   font-size: 0.9rem;
   color: var(--text-secondary);
-  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    transition: border-color var(--transition), color var(--transition), transform var(--transition);
 }
 
 .contact-link-item:hover {
@@ -1768,4 +1822,5 @@ button {
   color: var(--text-primary);
   border-color: var(--border-ember);
   transform: translateY(-2px);
+  line-height: 1.55;
 }

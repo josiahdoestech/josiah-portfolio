@@ -1,7 +1,7 @@
 export const PROFILE = {
   fullName: 'Josiah Mark Castor',
   shortName: 'JOSIAHDOESTECH',
-  greetingAccent: "Hey, I'm a",
+  greetingAccent: "Hey, I'm an",
   displayHeadlineTop: 'Application',
   displayHeadlineBottom: 'Support.',
   headlineAccentWord: 'security.',
@@ -12,9 +12,9 @@ export const PROFILE = {
     'Information Security & IT Ops Focus',
   ],
   tagline:
-    'From enterprise microservices to production security—I build, harden, and support banking systems that stay resilient.',
+    'Keeping banking systems reliable, secure, and running smoothly from code to production.',
   subtagline:
-    'Programmer Analyst & Application Support Engineer at Metrobank with hands-on SASL/SSL, AES credential encryption, MFA deployment, and Grafana operations.',
+    'Programmer Analyst and Application Support Engineer at Metrobank working across backend services, MFA releases, and daily ops.',
   location: 'Quezon City, Metro Manila, Philippines',
   email: 'Josiahmcastor917@gmail.com',
   linkedin: 'https://www.linkedin.com/in/josiahmarkcastor/',
@@ -29,45 +29,45 @@ export const PROFILE = {
   },
   heroBottomCards: [
     {
-      label: 'SECURITY & AUTH',
+      label: 'ACCESS & HARDENING',
       value: 'MFA · SASL/SSL',
-      sub: 'AES & IAM',
+      sub: 'AES & CRUD Flows',
     },
     {
-      label: 'BACKEND & OPS',
-      value: 'Java · Kafka',
-      sub: 'Grafana & SQL',
+      label: 'MICROSERVICES & TOOLS',
+      value: 'Kafka · Grafana',
+      sub: 'APIs & Data Utilities',
     },
   ],
   pillarStrip: [
-    { num: '#01', label: 'Microservices & Kafka', target: '#projects' },
-    { num: '#02', label: 'MFA & Credential Security', target: '#cybersecurity' },
-    { num: '#03', label: 'Grafana & Incident Ops', target: '#experience' },
-    { num: '#04', label: 'Cloud & Data Credentials', target: '#certifications' },
+    { num: '#01', label: 'Work Experiences', target: '#experience' },
+    { num: '#02', label: 'Projects & Case Studies', target: '#projects' },
+    { num: '#03', label: 'Technical Capabilities', target: '#skills' },
+    { num: '#04', label: 'Credentials & Training', target: '#certifications' },
   ],
 };
 
 export const ABOUT_CONTENT = {
   paragraphs: [
-    'I am an IT professional and Programmer Analyst working within the banking industry, where reliability, change control, and data protection are non-negotiable. Since September 2022, I have maintained and supported enterprise backend microservices built with Java, Spring Boot, Apache Kafka, and PostgreSQL while managing production operations and incident workflows.',
-    'My work sits at the intersection of software engineering, infrastructure operations, and application security. In production environments, I have implemented standardized SASL/SSL messaging security and AES-encrypted credential configurations across distributed Kafka services, supported iOS and Android Multi-Factor Authentication (MFA) deployments, and validated RESTful APIs prior to release.',
-    'Alongside my enterprise role, I mentor graduating IT students as a Thesis IT Coordinator and Student Tutor, helping them structure system architectures, databases, and technical documentation. I am actively building on this operational foundation toward specialized roles in Information Security, Application Security, and Security Operations.',
+    'I work in banking IT, where uptime, careful releases, and data protection come first. Since September 2022, I have supported backend services and day-to-day production operations.',
+    'My day-to-day work connects backend engineering, operations, and security—helping roll out mobile MFA updates, supporting MFA access and app connections, protecting service credentials and messaging, and checking APIs before release.',
+    'Outside of work, I help IT students with thesis systems and databases, while growing my focus in information and application security.',
   ],
   highlights: [
     {
       label: 'Enterprise Domain',
       value: 'Banking Production Systems',
-      detail: 'Supporting high-availability Java, Spring Boot, and Kafka microservices under strict change controls.',
+      detail: 'Supporting live backend services with careful release and change habits.',
     },
     {
       label: 'Security Implementation',
       value: 'MFA, SASL/SSL & AES',
-      detail: 'Hands-on configuration of encrypted credentials, secure service-to-service messaging, and mobile authentication.',
+      detail: 'Supporting MFA service connections, login flows, credentials, and service traffic.',
     },
     {
       label: 'Operational Discipline',
       value: 'Monitoring & Incident Response',
-      detail: 'Proactive telemetry tracking via Grafana, server diagnostics, API validation, and emergency release coordination.',
+      detail: 'Watching system health, checking APIs, and helping resolve production issues.',
     },
   ],
 };
@@ -81,16 +81,17 @@ export const EXPERIENCE = [
     period: 'September 2022 – Present',
     type: 'Full-Time · Enterprise Banking',
     summary:
-      'Maintain, secure, and support mission-critical backend microservices and mobile authentication systems in a regulated banking production environment.',
+      'Supporting live backend services, MFA access and connections, and mobile authentication in a banking environment.',
     responsibilities: [
-      'Develop, maintain, and support enterprise backend microservices built with Java, Spring Boot, Apache Kafka, and PostgreSQL within a banking production environment.',
-      'Implemented standardized SASL/SSL security protocols and AES-encrypted credential configurations across multiple Spring Boot Kafka producer and consumer services to strengthen secure service-to-service communication.',
-      'Supported the implementation and production deployment of enterprise Multi-Factor Authentication (MFA) mobile applications across iOS and Android platforms, including Node.js runtime upgrades and build validation.',
-      'Validate REST API endpoints and service integrations using Swagger and Postman, ensuring application functionality and proper API communication.',
-      'Monitor application performance, service availability, latency, and infrastructure metrics through Grafana dashboards to identify operational issues and support incident investigation.',
-      'Perform server diagnostics and secure file transfers using PuTTY and WinSCP while supporting enterprise application environments.',
-      'Coordinate production incidents, emergency service requests, application releases, and deployment activities while maintaining technical documentation and change records through Jira, Confluence, and SharePoint.',
-      'Collaborate with development teams and business stakeholders in resolving production issues, implementing application changes, and maintaining service reliability.',
+      'Maintain and support Java, Spring Boot, Kafka, and PostgreSQL backend services in production.',
+      'Set up SASL/SSL messaging security and AES-encrypted credentials across Kafka services.',
+      'Support MFA service access and connections so bank applications can use MFA, including create, read, update, and delete (CRUD) access flows.',
+      'Support iOS and Android MFA app releases, including Node.js updates and build checks.',
+      'Test and verify REST APIs using Swagger and Postman before releases go out.',
+      'Track system health, uptime, and latency on Grafana dashboards and help investigate issues.',
+      'Run server checks and file transfers with PuTTY and WinSCP.',
+      'Coordinate incidents, urgent requests, and releases using Jira, Confluence, and SharePoint.',
+      'Work with developers and teams to fix issues and keep services steady.',
     ],
     technologies: [
       'Java',
@@ -100,6 +101,7 @@ export const EXPERIENCE = [
       'SASL/SSL',
       'AES Encryption',
       'MFA (iOS & Android)',
+      'CRUD Access Support',
       'Node.js',
       'Grafana',
       'Swagger / Postman',
@@ -115,13 +117,12 @@ export const EXPERIENCE = [
     period: '2020 – Present',
     type: 'Advisory & Technical Mentorship',
     summary:
-      'Provide structured technical mentorship and architectural review for undergraduate students building software engineering and database capstone systems.',
+      'Guiding IT students on system design, databases, and capstone projects.',
     responsibilities: [
-      'Provide technical guidance and mentorship to students developing IT-related thesis projects and capstone applications.',
-      'Assist students in system development, programming, database management, troubleshooting, and technical documentation.',
-      'Guide students in identifying technical requirements, designing system solutions, and resolving development challenges.',
-      'Review project progress and provide recommendations on software implementation, system functionality, and project deliverables.',
-      'Support students in understanding IT concepts, applying problem-solving techniques, and presenting technical projects.',
+      'Mentor students building IT thesis and capstone projects.',
+      'Help with system setup, coding, databases, troubleshooting, and documentation.',
+      'Guide students in planning features and fixing build or logic issues.',
+      'Review progress and suggest practical improvements before final defense.',
     ],
     technologies: [
       'System Architecture',
@@ -139,13 +140,12 @@ export const EXPERIENCE = [
     period: '2019',
     type: 'Hardware & Technical Support',
     summary:
-      'Delivered hands-on hardware diagnostics, system assembly, software troubleshooting, and customer technical consultations.',
+      'Hardware troubleshooting, PC builds, and helping customers pick the right gear.',
     responsibilities: [
-      'Performed basic computer hardware and software troubleshooting, diagnosis, and maintenance.',
-      'Assisted customers in identifying and selecting appropriate computer components, peripherals, and accessories based on their technical requirements.',
-      'Provided product recommendations and technical explanations for computer hardware, peripherals, and related IT equipment.',
-      'Assisted with computer assembly, hardware installation, configuration, and product demonstrations.',
-      'Supported daily store operations while providing technical assistance and customer service.',
+      'Troubleshoot, diagnose, and maintain PC hardware and software.',
+      'Help customers choose parts and accessories that fit what they need.',
+      'Explain hardware specs and options in plain terms.',
+      'Assemble PCs, install parts, configure systems, and demo products.',
     ],
     technologies: [
       'Hardware Diagnostics',
@@ -158,108 +158,202 @@ export const EXPERIENCE = [
 
 export const CASE_STUDIES = [
   {
+    id: 'metrobank-mfa-google-play',
+    category: 'Security & IAM',
+    categoryLabel: 'Public Mobile App · Production Support',
+    title: 'Metrobank MFA — Mobile Multi-Factor Authentication',
+    sanitizationNote:
+      'Listed on Google Play; internal systems, keys, and private details are left out.',
+    externalUrl:
+      'https://play.google.com/store/apps/details?id=com.metrobank.mfauthenticator&hl=en',
+    externalLabel: 'View on Google Play',
+    overview:
+      'Helped support releases, service connections, and stability for a widely used mobile authenticator app.',
+    problem:
+      'High-traffic login apps need smooth updates, reliable MFA connections, and steady APIs so users do not get stuck.',
+    role:
+      'Application support helping with MFA access/connections, build checks, API testing, and releases and incidents.',
+    architecture: [
+      'Bank Apps & MFA Service Connections',
+      'CRUD Access & Auth Flow Support',
+      'Mobile MFA App (iOS & Android / Google Play)',
+      'Production Monitoring & Incident Support',
+    ],
+    approach:
+      'Helped connect bank apps to the MFA service, supported create, read, update, and delete access flows, checked builds and Node.js updates, and tested APIs with Swagger and Postman.',
+    tools: [
+      'Multi-Factor Authentication (MFA)',
+      'Service Integration',
+      'Google Play / Mobile Builds',
+      'Node.js',
+      'Jira',
+    ],
+    tradeoffs:
+      'Keeping access changes and releases safe across platforms without slowing down urgent fixes.',
+    outcome:
+      'Helped keep mobile authentication rollouts and app connections reliable.',
+  },
+  {
+    id: 'enterprise-mfa-services',
+    category: 'Security & IAM',
+    categoryLabel: 'Identity & Access Management',
+    title: 'Enterprise MFA Services, App Connections & CRUD Access',
+    sanitizationNote:
+      'Sanitized summary — internal endpoints, app names, and private details are omitted.',
+    overview:
+      'Supported MFA services independent of the mobile app, including bank app connections, CRUD access flows, and API checks.',
+    problem:
+      'Bank applications needed dependable MFA service connections and working create, read, update, and delete (CRUD) access flows.',
+    role:
+      'Supported MFA service connections, CRUD access flows, and API checks using Swagger and Postman.',
+    architecture: [
+      'Standalone MFA Services & APIs',
+      'Bank Application Connections',
+      'CRUD Access Flows (Create, Read, Update, Delete)',
+      'API Verification (Swagger, Postman & Jira)',
+    ],
+    approach:
+      'Helped connect bank applications to the MFA services, supported create, read, update, and delete access flows, and verified APIs with Swagger and Postman.',
+    tools: [
+      'MFA Services',
+      'REST APIs',
+      'Swagger',
+      'Postman',
+      'Jira',
+    ],
+    tradeoffs:
+      'Keeping service connections and CRUD access changes safe across updates without slowing down teams.',
+    outcome:
+      'Smoother MFA service connections and CRUD access support for bank applications.',
+  },
+  {
+    id: 'dali-activity-html-parser',
+    category: 'Backend & APIs',
+    categoryLabel: 'GitHub Tool · Outlook HTML to JSON',
+    title: 'DALI Activity HTML Parser',
+    sanitizationNote:
+      'High-level summary — internal templates, domains, and data are left out.',
+    repoUrl: 'https://github.com/josiahdoestech/dali-activity-html-parser',
+    overview:
+      'Turns DALI details from Outlook HTML emails into clean JSON.',
+    problem:
+      'Pulling DALI info out of emails by hand takes time and is easy to mistype.',
+    role:
+      'Built and maintained the tool to automate turning email details into JSON.',
+    architecture: [
+      'Outlook Incident / Request HTML Email',
+      'HTML DOM / Pattern Extractor',
+      'DALI Field Normalization',
+      'Structured JSON Output',
+    ],
+    approach:
+      'Reads the HTML email body, grabs the DALI fields needed, and outputs JSON.',
+    tools: ['GitHub', 'HTML Parsing', 'JSON', 'Outlook Workflow', 'Automation'],
+    tradeoffs:
+      'Dealing with messy email HTML while keeping the output consistent.',
+    outcome:
+      'Saved manual copy-paste work when tracking requests and incidents.',
+  },
+  {
+    id: 'pipe-delimited-aligner',
+    category: 'Operations & Observability',
+    categoryLabel: 'GitHub Tool · Payment Gateway Report Utility',
+    title: 'Pipe-Delimited Aligner (Payment Gateway)',
+    sanitizationNote:
+      'High-level summary — internal schemas, accounts, and transaction data are left out.',
+    repoUrl: 'https://github.com/josiahdoestech/pipe-delimited-aligner',
+    overview:
+      'Helps programmer analysts pull needed rows and columns from daily payment files faster for investigations and extract requests.',
+    problem:
+      'Investigating issues and handling extract requests from large daily files takes too much time when you have to sift through extra fields manually.',
+    role:
+      'Built and maintained the script to speed up daily investigations and extract request prep.',
+    architecture: [
+      'Daily Payment Gateway CSV / File (100s–10,000s Rows)',
+      'Record & Field Extractor',
+      'Pipe-Delimited Aligner',
+      'Formatted Transaction Report',
+    ],
+    approach:
+      'Filters matching lines, extracts only the required fields, and formats them into clean pipe-delimited output.',
+    tools: [
+      'GitHub',
+      'Payment Gateway',
+      'CSV / File Parsing',
+      'Pipe-Delimited Reports',
+      'Data Extraction',
+    ],
+    tradeoffs:
+      'Processing big daily files quickly while keeping the output easy to read during investigations.',
+    outcome:
+      'Cut down time spent on investigations and extract requests so programmer analysts can turn things around faster.',
+  },
+  {
     id: 'kafka-security-hardening',
     category: 'Security & IAM',
     categoryLabel: 'Enterprise Integration & Security',
     title: 'Kafka Microservices SASL/SSL & AES Credential Standardization',
-    sanitizationNote: 'Sanitized enterprise banking case study — internal hostnames, topics, and proprietary identifiers omitted.',
+    sanitizationNote:
+      'Sanitized summary — internal hostnames, topics, and private identifiers are omitted.',
     overview:
-      'Standardized transport security and externalized credential encryption across multiple Spring Boot Apache Kafka producer and consumer microservices operating in production.',
+      'Integrated or migrated from legacy Kafka to enterprise Kafka with SASL/SSL and AES-encrypted SSL credentials.',
     problem:
-      'Distributed event-driven services required consistent authentication, encrypted transport channels, and protected credential storage to prevent plaintext secret exposure and meet banking security standards.',
+      'Moving off legacy Kafka to enterprise Kafka meant standardizing transport security and encrypting SSL credentials instead of leaving secrets exposed.',
     role:
-      'Programmer Analyst / Application Support Engineer responsible for configuring, validating, and rolling out standardized security properties across producer and consumer services.',
+      'Supported integration/migration to enterprise Kafka and set up SASL/SSL and AES encryption for SSL credentials across services.',
     architecture: [
+      'Legacy to Enterprise Kafka Migration / Integration',
       'Spring Boot Producer / Consumer Microservices',
-      'AES-Encrypted Credential Store (Externalized Configuration)',
-      'SASL/SSL Authenticated Broker Handshake',
-      'Encrypted Event Stream Transport',
+      'AES-Encrypted SSL Credential Store',
+      'SASL/SSL Authenticated & Encrypted Broker Flow',
     ],
     approach:
-      'Implemented uniform SASL/SSL protocol configurations for broker authentication and transport encryption, paired with AES-encrypted credential parameters so sensitive authentication properties remain protected at rest and during deployment.',
-    tools: ['Java', 'Spring Boot', 'Apache Kafka', 'SASL/SSL', 'AES Encryption', 'Git', 'Jira'],
-    tradeoffs:
-      'Coordinating rolling deployments across interconnected producers and consumers required strict backward-compatibility checks and staged environment verification to avoid message consumption interruptions.',
-    outcome:
-      'Delivered standardized secure service-to-service messaging and encrypted credential handling across multiple production Kafka services without disclosing sensitive credentials in configuration files.',
-  },
-  {
-    id: 'enterprise-mfa-deployment',
-    category: 'Security & IAM',
-    categoryLabel: 'Identity & Access Management',
-    title: 'Enterprise Mobile Multi-Factor Authentication (MFA) Release & Runtime Upgrade',
-    sanitizationNote: 'Sanitized enterprise case study — internal release pipelines and proprietary mobile identifiers omitted.',
-    overview:
-      'Supported cross-platform iOS and Android production releases and Node.js runtime upgrades for an enterprise Multi-Factor Authentication mobile application.',
-    problem:
-      'Maintaining secure, reliable customer and enterprise authentication workflows required modernizing underlying Node.js build dependencies and validating cross-platform mobile release packages prior to production rollout.',
-    role:
-      'Application Support Engineer supporting build validation, runtime upgrade verification, API integration checks, and coordinated production deployment.',
-    architecture: [
-      'iOS & Android Mobile MFA Clients',
-      'Upgraded Node.js Build & Dependency Pipeline',
-      'REST API & Authentication Gateway Validation',
-      'Controlled Production Release & Change Governance',
+      'Integrated or migrated services to enterprise Kafka, configured SASL/SSL, and applied AES encryption for SSL credentials.',
+    tools: [
+      'Java',
+      'Spring Boot',
+      'Apache Kafka',
+      'SASL/SSL',
+      'AES Encryption',
+      'Git',
+      'Jira',
     ],
-    approach:
-      'Assisted with Node.js runtime upgrades and cross-platform build validation, verified backend authentication API endpoints using Swagger and Postman, and coordinated change documentation and release approvals via Jira and Confluence.',
-    tools: ['Multi-Factor Authentication (MFA)', 'Node.js', 'iOS & Android Builds', 'REST APIs', 'Swagger', 'Postman', 'Jira'],
     tradeoffs:
-      'Upgrading runtime dependencies across dual mobile platforms required thorough regression validation of build toolchains and API handshakes before production cutover.',
+      'Migrating from legacy Kafka and rolling out encrypted SSL credentials across connected services without dropping messages.',
     outcome:
-      'Supported stable production deployment of updated iOS and Android MFA application builds with verified authentication API communication.',
+      'Smoother move to enterprise Kafka with encrypted SSL credentials and consistent service messaging.',
   },
   {
     id: 'grafana-observability-incident-ops',
     category: 'Operations & Observability',
     categoryLabel: 'Production Operations & Observability',
     title: 'Enterprise Microservices Telemetry Monitoring & Incident Diagnostics',
-    sanitizationNote: 'Sanitized operational workflow — internal dashboard URLs and server hostnames omitted.',
+    sanitizationNote:
+      'Sanitized summary — internal dashboard names, URLs, and hostnames are omitted.',
     overview:
-      'End-to-end production observability, server diagnostics, and structured incident/change coordination for enterprise banking backend services.',
+      'Built Grafana dashboards and supported day-to-day monitoring, server checks, and incident handling.',
     problem:
-      'Mission-critical financial services require continuous visibility into service availability, response latency, and infrastructure health to detect anomalies early and resolve production incidents rapidly.',
+      'Teams needed clear dashboards for transaction trends, daily ATM and transmission checks, remittance tracking, and license visibility.',
     role:
-      'Application Support Engineer monitoring live dashboards, conducting server-level log and file diagnostics, and coordinating emergency service requests.',
+      'Created Grafana dashboards, watched system health, checked servers, and helped handle incidents and changes.',
     architecture: [
-      'Java / Spring Boot & PostgreSQL Services',
-      'Grafana Availability & Latency Dashboards',
-      'SSH / SFTP Server Diagnostics (PuTTY & WinSCP)',
-      'ITSM Change & Incident Governance (Jira / Confluence)',
+      'Grafana Dashboards (Trends, ATM, Transmissions, Remittance & Licenses)',
+      'Backend Services & Databases',
+      'SSH / SFTP Server Checks (PuTTY & WinSCP)',
+      'Incident & Change Tracking (Jira, Confluence & SharePoint)',
     ],
     approach:
-      'Monitored service health, throughput, and latency metrics through Grafana dashboards; executed server diagnostics and secure log/artifact transfers over SSH/SFTP using PuTTY and WinSCP; and documented root-cause findings and change records.',
-    tools: ['Grafana', 'PostgreSQL', 'Linux', 'PuTTY (SSH)', 'WinSCP (SFTP)', 'Jira', 'Confluence', 'SharePoint'],
-    tradeoffs:
-      'Balancing rapid incident triage during emergency service requests with strict banking change-control documentation and auditability requirements.',
-    outcome:
-      'Maintained consistent operational visibility, structured incident investigation records, and reliable production change execution across enterprise application environments.',
-  },
-  {
-    id: 'api-integration-validation-framework',
-    category: 'Backend & APIs',
-    categoryLabel: 'Backend & API Engineering',
-    title: 'Enterprise RESTful API Contract & Integration Verification',
-    sanitizationNote: 'Sanitized engineering workflow — internal endpoints and payloads omitted.',
-    overview:
-      'Systematic pre-deployment and post-release verification of RESTful service integrations connecting Spring Boot microservices and PostgreSQL data stores.',
-    problem:
-      'Multi-service enterprise architectures depend on strict API contract compliance and accurate database persistence across upstream and downstream consumers.',
-    role:
-      'Programmer Analyst / Application Support Engineer validating service endpoints, request/response schemas, and database state transitions.',
-    architecture: [
-      'OpenAPI / Swagger Contract Specifications',
-      'Postman Integration Test Collections',
-      'Spring Boot REST Controllers',
-      'PostgreSQL Relational Persistence',
+      'Built custom Grafana dashboards for transaction trends, daily operations, and license tracking, checked servers via SSH/SFTP, and logged incidents and changes.',
+    tools: [
+      'Grafana Labs',
+      'Custom Dashboards',
+      'MongoDB',
+      'Docker',
     ],
-    approach:
-      'Validated REST API endpoints against Swagger/OpenAPI definitions using structured Postman test suites, verifying authentication headers, error handling, and PostgreSQL data integrity during release cycles.',
-    tools: ['RESTful APIs', 'Swagger / OpenAPI', 'Postman', 'Java', 'Spring Boot', 'PostgreSQL'],
     tradeoffs:
-      'Ensuring thorough edge-case and error-response coverage within tight deployment windows without disrupting shared staging environments.',
+      'Keeping dashboards clear and practical for daily checks without exposing internal system details.',
     outcome:
-      'Verified functional accuracy and reliable inter-service API communication across enterprise application releases.',
+      'Faster visibility into daily trends, operations, and incidents for support and engineering teams.',
   },
 ];
 
@@ -267,9 +361,11 @@ export const SKILL_CATEGORIES = [
   {
     category: 'Information Security & Application Security',
     evidence: 'Professional Experience',
-    description: 'Applied directly in enterprise banking microservices and mobile authentication systems.',
+    description:
+      'Securing banking integrations, managing MFA service access and mobile login flows, and protecting SSL credentials in production.',
     skills: [
       'Multi-Factor Authentication (MFA)',
+      'CRUD Access Support',
       'AES Encryption',
       'Credential Security',
       'SASL/SSL Protocols',
@@ -281,7 +377,8 @@ export const SKILL_CATEGORIES = [
   {
     category: 'Backend Development & Messaging',
     evidence: 'Professional Experience',
-    description: 'Production development, maintenance, and troubleshooting of enterprise services.',
+    description:
+      'Supporting, migrating, and troubleshooting Java and Spring Boot services, REST APIs, and Kafka event streams.',
     skills: [
       'Java',
       'Spring Boot',
@@ -294,7 +391,8 @@ export const SKILL_CATEGORIES = [
   {
     category: 'Databases & Data Engineering',
     evidence: 'Professional & Certified',
-    description: 'Relational and document databases supported in production and validated via certification.',
+    description:
+      'Querying and verifying production databases alongside certified training in SQL data modeling and structured pipelines.',
     skills: [
       'PostgreSQL',
       'MongoDB',
@@ -303,22 +401,38 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    category: 'Monitoring, Observability & IT Operations',
+    category: 'Enterprise Apps, Monitoring & IT Operations',
     evidence: 'Professional Experience',
-    description: 'Day-to-day production reliability, diagnostics, and IT service management.',
+    description:
+      'Day-to-day banking operations covering ticketing, attendance systems, Grafana dashboards, server diagnostics, and SRM rollouts.',
     skills: [
-      'Grafana Monitoring',
-      'Incident Management',
-      'Production Support',
-      'System Availability Monitoring',
-      'IT Change Management',
+      'ITSP / Ticketing (Incidents & Requests)',
+      'SharePoint (File Sharing)',
+      'TKASS & BioStar (Attendance & Verification)',
+      'SRM Setup & Deployment',
+      'Grafana Monitoring & Dashboards',
+      'Incident & Change Management',
       'Server Diagnostics',
+    ],
+  },
+  {
+    category: 'Communication & Documentation',
+    evidence: 'Professional Experience',
+    description:
+      'Drafting clear Service Request change documentation and coordinating with servicing units and engineering teams during rollouts.',
+    skills: [
+      'Service Request (SR) Change Docs',
+      'Servicing Unit Coordination',
+      'Stakeholder Communication',
+      'Release & Incident Handoffs',
+      'Technical Guides & Runbooks',
     ],
   },
   {
     category: 'Infrastructure, APIs & Tooling',
     evidence: 'Hands-on Experience',
-    description: 'Infrastructure utilities, API testing tools, and enterprise collaboration platforms.',
+    description:
+      'Daily command-line, API testing, container, and version control tools used to validate builds and troubleshoot live environments.',
     skills: [
       'Linux',
       'Docker',
@@ -326,13 +440,40 @@ export const SKILL_CATEGORIES = [
       'Swagger / OpenAPI',
       'Postman',
       'Git / GitHub / GitLab',
-      'Jira, Confluence & SharePoint',
+      'Jira & Confluence',
+    ],
+  },
+  {
+    category: 'Automation, Scripting & Report Utilities',
+    evidence: 'Hands-on Experience',
+    description:
+      'Custom utilities built to parse Outlook emails into JSON and format payment gateway files faster during investigations and extract requests.',
+    skills: [
+      'HTML Email Parsing (Outlook to JSON)',
+      'Pipe-Delimited & CSV File Alignment',
+      'Payment Gateway Report Extraction',
+      'Data Formatting & Cleanup',
+      'Workflow Automation',
+    ],
+  },
+  {
+    category: 'System Builds, Databases & Hardware Diagnostics',
+    evidence: 'Hands-on Experience',
+    description:
+      'Hands-on system architecture guidance for IT capstone projects, database troubleshooting, and PC hardware assembly and diagnostics.',
+    skills: [
+      'System & Database Troubleshooting',
+      'Full-Stack Web & Mobile Builds (React / Node.js)',
+      'PC Hardware Diagnostics & Assembly',
+      'OS & Environment Configuration',
+      'Technical Capstone Mentoring',
     ],
   },
   {
     category: 'Cloud Architecture & Applied AI Workflows',
     evidence: 'Training / Foundational Knowledge',
-    description: 'Structured bootcamps and technical workshops completed in 2026.',
+    description:
+      'Structured bootcamps and hands-on workshops covering cloud migration, infrastructure as code, and practical AI development workflows.',
     skills: [
       'Cloud Architecture Fundamentals',
       'Cloud Migration Concepts',
@@ -358,7 +499,7 @@ export const CERTIFICATIONS_AND_TRAINING = [
     issuer: 'DataCamp',
     date: 'Obtained: November 2025 · Expires: November 2027',
     details:
-      'Validated core competencies in data pipelines, SQL, data modeling, and production data engineering practices.',
+      'Covers data pipelines, SQL, data modeling, and data engineering basics.',
   },
   {
     title: 'The AI-Powered Professional (Claude Fundamentals & Applied AI Clinic)',
@@ -366,7 +507,7 @@ export const CERTIFICATIONS_AND_TRAINING = [
     issuer: 'Goodman Tech Workshops',
     date: 'Completed: July 2026',
     details:
-      'Hands-on program in prompt engineering, Claude fundamentals, and building applied AI workflows for software development.',
+      'Practical session on prompting, Claude basics, and using AI in dev workflows.',
   },
   {
     title: 'IT Bootcamp – Cloud Track',
@@ -374,50 +515,50 @@ export const CERTIFICATIONS_AND_TRAINING = [
     issuer: 'Cathedral of Praise',
     date: 'Completed: 2026',
     details:
-      'Intensive technical bootcamp covering cloud architecture fundamentals, cloud migration, and infrastructure as code.',
+      'Covers cloud basics, moving workloads to the cloud, and infrastructure as code.',
   },
 ];
 
 export const SECURITY_FOCUS = {
   intro:
-    'My transition toward Information Security and Security Operations is anchored in real production engineering—securing data in transit, encrypting credentials at rest, supporting multi-factor authentication, and maintaining operational resilience in banking systems.',
+    'Growing my security skills on top of real production support—protecting data in transit, securing credentials, supporting MFA access and connections, and keeping systems steady.',
   appliedPractices: [
     {
       title: 'Transport & Messaging Security (SASL/SSL)',
       detail:
-        'Configured authenticated, encrypted communication channels across Spring Boot Kafka producers and consumers in production.',
+        'Configured encrypted messaging channels for Kafka services in production.',
     },
     {
       title: 'Credential & Secret Protection (AES)',
       detail:
-        'Implemented AES-encrypted credential configurations to eliminate plaintext sensitive parameters in service deployments.',
+        'Used AES encryption for credentials instead of leaving secrets in plain text.',
     },
     {
       title: 'Identity & Multi-Factor Authentication (MFA)',
       detail:
-        'Supported cross-platform enterprise MFA mobile releases, runtime updates, and authentication API validation.',
+        'Supported bank app MFA connections, create/read/update/delete access flows, and mobile releases.',
     },
     {
       title: 'Operational Monitoring & Change Governance',
       detail:
-        'Leveraged Grafana telemetry, secure SSH/SFTP administration, and strict Jira/Confluence change controls to uphold system integrity.',
+        'Used Grafana, SSH/SFTP, and Jira/Confluence to monitor health and track changes.',
     },
   ],
   roadmapSlots: [
     {
       status: 'Planned Lab Track',
       title: 'SIEM Log Analysis & Detection Engineering Labs',
-      detail: 'Structured workspace reserved for documenting home-lab SIEM alert triage, log correlation, and incident response playbooks.',
+      detail: 'Notes and labs on log reviews, alerts, and incident handling.',
     },
     {
       status: 'Planned Lab Track',
       title: 'API & Web Application Security Assessments',
-      detail: 'Reserved for OWASP API Security Top 10 testing write-ups, authentication flow audits, and remediation notes.',
+      detail: 'Notes on API security checks, auth flows, and fixes.',
     },
     {
       status: 'Planned Documentation',
       title: 'Hardening & Secure Configuration Runbooks',
-      detail: 'Reserved for sanitized reference guides on Spring Boot security hardening, TLS/SASL setup, and Linux baseline checks.',
+      detail: 'Simple reference notes on service security and server baselines.',
     },
   ],
 };

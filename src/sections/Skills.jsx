@@ -3,7 +3,13 @@ import SectionHeader from '../components/SectionHeader';
 import ScrollReveal from '../components/ScrollReveal';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 
-const EVIDENCE_FILTERS = ['All', 'Professional Experience', 'Hands-on Experience', 'Training / Foundational Knowledge'];
+const EVIDENCE_FILTERS = [
+  'All',
+  'Professional Experience',
+  'Hands-on Experience',
+  'Training / Foundational Knowledge',
+  'Communication & Docs',
+];
 
 function getEvidenceBadgeClass(evidence) {
   if (evidence.includes('Professional')) return 'evidence-badge evidence-professional';
@@ -14,23 +20,30 @@ function getEvidenceBadgeClass(evidence) {
 export default function Skills() {
   const [evidenceFilter, setEvidenceFilter] = useState('All');
 
-  const visibleGroups =
-    evidenceFilter === 'All'
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((g) => g.evidence.includes(evidenceFilter.split(' ')[0]));
+  const visibleGroups = SKILL_CATEGORIES.filter((g) => {
+    if (evidenceFilter === 'All') return true;
+    if (evidenceFilter === 'Communication & Docs') {
+      return (
+        g.category.toLowerCase().includes('communication') ||
+        g.category.toLowerCase().includes('documentation') ||
+        g.category.toLowerCase().includes('operations')
+      );
+    }
+    return g.evidence.includes(evidenceFilter.split(' ')[0]);
+  });
 
   return (
     <section id="skills" className="section">
       <div className="container">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="04 · Technical Capabilities"
-            title="Skills Grouped by Domain & Evidence Level"
-            subtitle="Filter skills by how they were acquired—distinguishing production banking work from hands-on tooling and structured training."
+            eyebrow="04 · Capabilities & Strengths"
+            title="Technical, Operational & Communication Skills"
+            subtitle="Filter by background—covering production banking work, hands-on tools, training, and cross-team coordination."
           />
         </ScrollReveal>
 
-        <div className="filter-bar" role="tablist" aria-label="Filter skills by evidence level">
+        <div className="filter-bar" role="tablist" aria-label="Filter skills by category or evidence level">
           {EVIDENCE_FILTERS.map((label) => {
             const active = evidenceFilter === label;
             return (

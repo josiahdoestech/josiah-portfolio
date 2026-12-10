@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, ArrowRight, ChevronDown } from 'lucide-react';
+import { Lock, ArrowRight, ChevronDown, ExternalLink, Github } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import ScrollReveal from '../components/ScrollReveal';
 import { CASE_STUDIES } from '../data/portfolioData';
@@ -26,7 +26,7 @@ export default function Projects() {
           <SectionHeader
             eyebrow="03 · Selected Case Studies"
             title="Enterprise Systems & Security Implementations"
-            subtitle="Filter by domain or inspect architectural flows and trade-offs across sanitized enterprise banking case studies."
+            subtitle="Filter by domain or inspect architectural flows and trade-offs across sanitized enterprise banking case studies and engineering utilities."
           />
         </ScrollReveal>
 
@@ -62,7 +62,7 @@ export default function Projects() {
 
                     <div className="case-sanitized-badge" title={study.sanitizationNote}>
                       <Lock size={13} />
-                      <span>Sanitized Enterprise Case Study</span>
+                      <span>{study.repoUrl ? 'Sanitized Workflow' : 'Sanitized Enterprise Case Study'}</span>
                     </div>
                   </div>
 
@@ -119,6 +119,35 @@ export default function Projects() {
                       </div>
                     </div>
                   </div>
+
+                  {(study.repoUrl || study.externalUrl) && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+                      {study.repoUrl && (
+                        <a
+                          href={study.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-glass btn-animated"
+                          style={{ padding: '7px 14px', fontSize: '0.82rem' }}
+                        >
+                          <Github size={15} />
+                          <span>View on GitHub</span>
+                        </a>
+                      )}
+                      {study.externalUrl && (
+                        <a
+                          href={study.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-glass btn-animated"
+                          style={{ padding: '7px 14px', fontSize: '0.82rem' }}
+                        >
+                          <ExternalLink size={15} />
+                          <span>{study.externalLabel || 'Open Link'}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
 
                   <div className="tag-row" aria-label="Tools and technologies">
                     {study.tools.map((tool) => (

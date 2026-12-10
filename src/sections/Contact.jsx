@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Linkedin, MapPin, Download, Copy, Check, ArrowUpRight } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import ScrollReveal from '../components/ScrollReveal';
@@ -6,10 +6,31 @@ import { PROFILE } from '../data/portfolioData';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
+      const narrowTouch = window.matchMedia('(max-width: 768px) and (pointer: coarse)').matches;
+      setIsMobile(mobileUa || narrowTouch);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const subject = 'Portfolio Inquiry';
 
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     PROFILE.email
-  )}&su=${encodeURIComponent('Portfolio Inquiry')}`;
+  )}&su=${encodeURIComponent(subject)}`;
+
+  const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}`;
+
+  const emailHref = isMobile ? mailtoUrl : gmailComposeUrl;
 
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     PROFILE.location
@@ -47,9 +68,9 @@ export default function Contact() {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <a
-                  href={gmailComposeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={emailHref}
+                  target={isMobile ? undefined : '_blank'}
+                  rel={isMobile ? undefined : 'noopener noreferrer'}
                   className="btn btn-ember btn-animated"
                 >
                   <Mail size={16} />
