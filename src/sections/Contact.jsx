@@ -7,6 +7,14 @@ import { PROFILE } from '../data/portfolioData';
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}&su=${encodeURIComponent('Portfolio Inquiry')}`;
+
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    PROFILE.location
+  )}`;
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -38,7 +46,12 @@ export default function Contact() {
                 You can reach out directly via email or LinkedIn, or download a formatted PDF copy of my latest resume for internal review.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                <a href={`mailto:${PROFILE.email}`} className="btn btn-ember btn-animated">
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ember btn-animated"
+                >
                   <Mail size={16} />
                   <span>Send Email</span>
                 </a>
@@ -86,12 +99,20 @@ export default function Contact() {
                 </a>
               )}
 
-              <div className="contact-link-item">
-                <span className="contact-link-left">
-                  <MapPin size={16} className="ember-icon" />
-                  <span>{PROFILE.location}</span>
-                </span>
-              </div>
+              {PROFILE.location && (
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-link-item"
+                >
+                  <span className="contact-link-left">
+                    <MapPin size={16} className="ember-icon" />
+                    <span>{PROFILE.location}</span>
+                  </span>
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
             </div>
           </div>
         </ScrollReveal>
