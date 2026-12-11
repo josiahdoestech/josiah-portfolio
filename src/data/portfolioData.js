@@ -49,10 +49,10 @@ export const PROFILE = {
 
 export const ABOUT_CONTENT = {
   paragraphs: [
-    'I work in banking IT, where uptime, careful releases, and data protection come first. Since September 2022, I have supported backend services and day-to-day production operations.',
-    'My day-to-day work connects backend engineering, operations, and security—helping roll out mobile MFA updates, supporting MFA access and app connections, protecting service credentials and messaging, and checking APIs before release.',
-    'Outside of work, I help IT students with thesis systems and databases, while growing my focus in information and application security.',
-  ],
+  'I work in banking IT, where uptime, careful releases, and data protection come first. Since September 2023, I have supported backend services and day-to-day production operations.',
+  'My day-to-day work connects backend engineering, operations, and security—helping roll out mobile MFA updates, supporting MFA access and app connections, protecting service credentials and messaging, and checking APIs before release.',
+  'Outside of work, I advise IT students on thesis architecture, system flows, and database design—guiding their technical approach rather than coding for them—while growing my focus in information and application security.',
+],
   highlights: [
     {
       label: 'Enterprise Domain',
@@ -78,7 +78,7 @@ export const EXPERIENCE = [
     role: 'Programmer Analyst / Application Support Engineer',
     organization: 'Metropolitan Bank & Trust Company (Metrobank)',
     location: 'Metro Manila, Philippines',
-    period: 'September 2022 – Present',
+    period: 'September 2023 – Present',
     type: 'Full-Time · Enterprise Banking',
     summary:
       'Supporting live backend services, MFA access and connections, and mobile authentication in a banking environment.',
